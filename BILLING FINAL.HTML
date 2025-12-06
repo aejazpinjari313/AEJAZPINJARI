@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Application</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
+    <!-- Embedded CSS from style.css -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #f4f4f4, #e0e0e0);
+            color: #222;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 80%;
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            border: 2px solid #333;
+            font-size: 16px;
+        }
+        
+        .header {
+            display: none;
+        }
+        
+        .billing-time-hide {
+            display: none;
+        }
+        
+        .bill-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .bill-details p {
+            margin: 0;
+            font-size: 16px;
+        }
+        
+        .editable {
+            border-bottom: 1px dashed #666;
+            cursor: pointer;
+            padding: 0 5px;
+            min-width: 80px;
+            display: inline-block;
+        }
+        
+        .customer-name {
+            text-align: left;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .total-balance {
+            text-align: left;
+            margin-top: 10px;
+        }
+        
+        .total-balance h3 {
+            margin: 2px 0;
+            font-size: 16px;
+        }
+        
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .remove-btn {
+            background-color: #dc3545;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .remove-btn:hover {
+            background-color: #c82333;
+        }
+        
+        .print-btn {
+            background-color: #007bff;
+            margin-top: 20px;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .print-btn:hover {
+            background-color: #0056b3;
+        }
+        
+        .footer {
+            font-size: 14px;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.5;
+            display: none;
+        }
+        
+        .print-footer {
+            display: none;
+            text-align: center;
+            position: relative;
+            margin-top: 20px;
+            font-size: 12.6px;
+        }
+        
+        .clear-btn {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .clear-btn:hover {
+            background-color: #e68a00;
+        }
+        
+        .item-suggestions {
+            position: absolute;
+            background: white;
+            border: 1px solid #ddd;
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 100;
+            width: 200px;
+            display: none;
+        }
+        
+        .item-suggestions div {
+            padding: 8px;
+            cursor: pointer;
+        }
+        
+        .item-suggestions div:hover {
+            background-color: #f0f0f0;
+        }
+        
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button:hover, input:hover {
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .input-group {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-group-right {
+            margin-left: 20px;
+        }
+        
+        label {
+            display: inline-block;
+            width: 120px;
+            text-align: right;
+            margin-right: 10px;
+        }
+        
+        #mobileNo {
+            width: 150px;
+            margin-left: 10px;
+        }
+        
+        .edit-input {
+            width: 80px;
+            padding: 2px;
+            font-size: 14px;
+        }
+        
+        .print-copies {
+            margin-left: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .copy-label {
+            font-weight: bold;
+            font-size: 18px;
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .barcode-container {
+            display: none;
+            position: absolute;
+            right: 0;
+            bottom: -20px;
+        }
+        
+        .barcode {
+            font-family: 'Libre Barcode 39', cursive;
+            font-size: 18px;
+            letter-spacing: 1px;
+            display: inline-block;
+            width: 1.1in;
+            height: 1.1in;
+            line-height: 1.1in;
+        }
+        
+        .gst-selector {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 150px;
+        }
+        
+        .payment-selector {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            width: 150px;
+        }
+        
+        .hidden-label {
+            display: none;
+        }
+        
+        .bill-generator-title {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+        
+        @media print {
+            .footer, .no-print {
+                display: none !important;
+            }
+            .print-footer {
+                display: block !important;
+                position: relative;
+                height: 60px;
+                font-size: 12.6px !important;
+            }
+            .copy-label, .barcode-container {
+                display: block !important;
+            }
+            .barcode {
+                display: inline-block !important;
+            }
+            .print-header {
+                font-size: 21.252px !important;
+                font-weight: bold;
+                color: #00008B;
+                line-height: 1.2;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+            .print-subheader {
+                font-size: 12.16px !important;
+            }
+            .print-contact {
+                font-size: 13.44px !important;
+            }
+        }
+
+        /* Additional styles from style.css */
+        body {
+            display: flex;
+            justify-content: center;
+            background-color: rgb(90, 90, 90);
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+            width: 1000px;
+            min-height: 800px;
+            border: 2px solid;
+            padding: 20px;
+            background-color: rgb(210, 210, 210);
+            border-radius: 10px;
+        }
+
+        .row {
+            width: 100%;
+        }
+
+        .add-product, .added-product {
+            background-color: rgb(240, 240, 240);
+            border: 1px solid;
+            padding: 20px;
+            margin: 19px;
+            border-radius: 10px;
+        }
+
+        .add-product {
+            max-height: 250px;
+        }
+
+        .product-table {
+            min-height: 400px;
+        }
+
+        .table-footer {
+            margin-left: 3px;
+            border-top: 1px solid;
+            padding-top: 10px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap" rel="stylesheet">
+</head>
+<body>
+   <div class="container">
+        <div class="header">
+           E SERVICES & CO.<br>
+           CREATING SATISFIED RELATIONS...Since 2007<br>
+           <span class="billing-time-hide">
+              Shop No.65, GOLANI MARKET BASEMENT, JALGAON MAHARASHTRA INDIA 425001<br>
+              ☎︎ 08055527004 / 03 https://eservicesonline.co.in
+           </span>
+        </div>
+        <hr>
+
+        <div class="bill-details">
+            <p>📝 Bill No: 
+                <span id="billNoDisplay" class="editable" onclick="editBillNo()">641515</span>
+                <input type="text" id="billNoEdit" class="edit-input" style="display:none;" 
+                       onblur="saveBillNo()" onkeypress="if(event.key === 'Enter') saveBillNo()">
+            </p>
+            <p>📅 Date: 
+                <span id="currentDate" class="editable" onclick="editDate()"></span>
+                <input type="date" id="dateEdit" class="edit-input" style="display:none;" 
+                       onblur="saveDate()" onchange="saveDate()">
+            </p>
+        </div>
+
+        <div class="customer-name">
+            <p>👤 Customer: <span id="customerNameDisplay">N/A</span></p>
+        </div>
+
+        <h2 class="bill-generator-title">🌟 SMART Bill Generator 🌟</h2>
+        
+        <div style="display: flex; align-items: flex-start;">
+            <div style="flex: 1;">
+                <div class="input-group">
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Enter Customer Name" 
+                           oninput="updateCustomerName()" tabindex="1" autofocus>
+                    <input type="text" id="mobileNo" placeholder="Mobile (Optional)" maxlength="10" tabindex="2">
+                </div>
+                
+                <div class="input-group" style="position: relative;">
+                    <label for="itemName">Item:</label>
+                    <input type="text" id="itemName" placeholder="Item Name" tabindex="3"
+                           onkeyup="showItemSuggestions(this.value)">
+                    <div class="input-group-right">
+                        <select id="paymentType" class="payment-selector" onchange="updatePaymentMethodDisplay()" tabindex="6">
+                            <option value="cash" selected>Cash</option>
+                            <option value="online">Online</option>
+                        </select>
+                    </div>
+                    <div id="itemSuggestions" class="item-suggestions"></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="itemPrice">Price (₹):</label>
+                    <input type="number" id="itemPrice" placeholder="Price" tabindex="4"
+                           min="0" step="0.01" onkeydown="if(event.key === 'Enter') document.getElementById('cashReceivedItem').focus()">
+                    <div class="input-group-right">
+                        <select id="gstType" class="gst-selector" onchange="toggleGSTPercentage()" tabindex="7">
+                            <option value="without" selected>Without GST</option>
+                            <option value="with">With GST</option>
+                        </select>
+                        <span id="gstPercentageContainer" style="display:none;">
+                            <span id="gstPercentageDisplay" class="editable" onclick="editGSTPercentage()">18</span>
+                            <input type="number" id="gstPercentageEdit" class="edit-input" style="display:none; width: 50px;" 
+                                   value="18" min="0" max="100" step="0.01"
+                                   onblur="saveGSTPercentage()" onkeypress="if(event.key === 'Enter') saveGSTPercentage()">
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label id="cashReceivedLabel" for="cashReceivedItem">Cash Received (₹):</label>
+                    <input type="number" id="cashReceivedItem" placeholder="Cash Received" tabindex="5"
+                           min="0" step="0.01" onkeydown="if(event.key === 'Enter') addItem()">
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button onclick="addItem()" tabindex="8">➕ Add Item</button>
+            <button class="clear-btn" onclick="clearBill()" tabindex="9">🗑️ Clear Bill</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (₹)</th>
+                    <th>GST (₹)</th>
+                    <th><span id="paymentColumnHeader">Cash</span> Received (₹)</th>
+                    <th>Balance (₹)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="billTable"></tbody>
+        </table>
+
+        <div class="total-balance">
+            <h3>💰 Total: ₹<span id="totalAmount">0</span></h3>
+            <h3 id="gstDetails" style="display: none;">GST (<span id="gstRateDisplay">18</span>%): ₹<span id="gstAmount">0</span></h3>
+            <h3 id="grandTotal" style="display: none;">Grand Total: ₹<span id="grandTotalAmount">0</span></h3>
+            <h3>💵 <span id="paymentMethodDisplay">Cash</span> Received: ₹<span id="cashReceivedDisplay">0</span></h3>
+            <h3>🔻 Balance: ₹<span id="balanceAmount">0</span></h3>
+        </div>
+        
+        <div style="margin-top: 20px;" class="no-print">
+            <button class="print-btn" onclick="printBill()" tabindex="10">🖨 Print</button>
+            <select id="printCopies" class="print-copies" tabindex="11">
+                <option value="1">1 Copy</option>
+                <option value="2" selected>2 Copies</option>
+            </select>
+        </div>
+
+        <div class="print-footer">
+            <div class="copy-label">Applicant Copy</div>
+            <p>This payment receipt has been electronically generated and is legally valid without the need for a physical signature or company stamp</p>
+            <p><strong>Subject to Jalgaon Jurisdiction Only</strong></p>
+            <p>THANK 😊 YOU</p>
+            <div class="barcode-container"><span class="barcode"></span></div>
+        </div>
+    </div>
+
+    <!-- Embedded JavaScript from script.js -->
+    <script>
+        const predefinedItems = [];
+        let total = 0;
+        let totalCashReceived = 0;
+        let billNo = localStorage.getItem('billNo') || 641500;
+        let billItems = JSON.parse(sessionStorage.getItem('billItems')) || [];
+        let customBillNo = null;
+        let customDate = null;
+        let gstPercentage = 18;
+
+        window.onload = function() {
+            document.getElementById('customerName').focus();
+            updateDate();
+            
+            if (!customBillNo) {
+                billNo++;
+                localStorage.setItem('billNo', billNo);
+            }
+            document.getElementById('billNoDisplay').textContent = customBillNo || billNo;
+            
+            if(billItems.length > 0) {
+                restoreBillItems();
+            }
+            
+            toggleGSTPercentage();
+            updatePaymentMethodDisplay();
+            
+            document.getElementById('mobileNo').addEventListener('input', function() {
+                updateCustomerName();
+            });
+        };
+
+        function updatePaymentMethodDisplay() {
+            const paymentMethod = document.getElementById('paymentType').value;
+            const displayText = paymentMethod === 'online' ? 'Online' : 'Cash';
+            document.getElementById('paymentMethodDisplay').textContent = displayText;
+            document.getElementById('paymentColumnHeader').textContent = displayText;
+            
+            const label = document.getElementById('cashReceivedLabel');
+            label.textContent = paymentMethod === 'online' ? 'Online Received (₹):' : 'Cash Received (₹):';
+        }
+
+        function toggleGSTPercentage() {
+            const gstType = document.getElementById('gstType').value;
+            const gstContainer = document.getElementById('gstPercentageContainer');
+            
+            if (gstType === 'with') {
+                gstContainer.style.display = 'inline-block';
+            } else {
+                gstContainer.style.display = 'none';
+            }
+            updateTotals();
+        }
+
+        function editGSTPercentage() {
+            const display = document.getElementById('gstPercentageDisplay');
+            const edit = document.getElementById('gstPercentageEdit');
+            
+            edit.value = display.textContent;
+            display.style.display = 'none';
+            edit.style.display = 'inline-block';
+            edit.focus();
+        }
+
+        function saveGSTPercentage() {
+            const display = document.getElementById('gstPercentageDisplay');
+            const edit = document.getElementById('gstPercentageEdit');
+            
+            let newValue = parseFloat(edit.value);
+            if (!isNaN(newValue) && newValue >= 0 && newValue <= 100) {
+                gstPercentage = newValue;
+                display.textContent = gstPercentage;
+                document.getElementById('gstRateDisplay').textContent = gstPercentage;
+            }
+            
+            edit.style.display = 'none';
+            display.style.display = 'inline';
+            updateTotals();
+        }
+
+        function editBillNo() {
+            const display = document.getElementById('billNoDisplay');
+            const edit = document.getElementById('billNoEdit');
+            
+            edit.value = display.textContent;
+            display.style.display = 'none';
+            edit.style.display = 'inline-block';
+            edit.focus();
+        }
+
+        function saveBillNo() {
+            const display = document.getElementById('billNoDisplay');
+            const edit = document.getElementById('billNoEdit');
+            
+            customBillNo = edit.value;
+            display.textContent = customBillNo;
+            edit.style.display = 'none';
+            display.style.display = 'inline';
+        }
+
+        function editDate() {
+            const display = document.getElementById('currentDate');
+            const edit = document.getElementById('dateEdit');
+            
+            const parts = display.textContent.split('-');
+            if (parts.length === 3) {
+                edit.value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+            }
+            
+            display.style.display = 'none';
+            edit.style.display = 'inline-block';
+            edit.focus();
+        }
+
+        function saveDate() {
+            const display = document.getElementById('currentDate');
+            const edit = document.getElementById('dateEdit');
+            
+            if (edit.value) {
+                const date = new Date(edit.value);
+                customDate = formatDate(date);
+                display.textContent = customDate;
+            }
+            
+            edit.style.display = 'none';
+            display.style.display = 'inline';
+        }
+
+        function formatDate(date) {
+            let day = String(date.getDate()).padStart(2, '0');
+            let month = String(date.getMonth() + 1).padStart(2, '0');
+            let year = date.getFullYear();
+            return `${day}-${month}-${year}`;
+        }
+
+        function updateDate() {
+            let now = new Date();
+            document.getElementById('currentDate').textContent = customDate || formatDate(now);
+        }
+
+        function updateCustomerName() {
+            let customerName = document.getElementById('customerName').value || "N/A";
+            let mobileNo = document.getElementById('mobileNo').value || "";
+            let displayText = customerName;
+            if(mobileNo) {
+                displayText += ` (${mobileNo})`;
+            }
+            document.getElementById('customerNameDisplay').textContent = displayText;
+        }
+
+        function restoreBillItems() {
+            const table = document.getElementById('billTable');
+            table.innerHTML = '';
+            
+            billItems.forEach(item => {
+                total += item.price;
+                totalCashReceived += item.cashReceived || 0;
+                
+                const gstType = item.gstType || document.getElementById('gstType').value;
+                const gstAmount = gstType === 'with' ? (item.price * (item.gstPercentage || gstPercentage) / 100) : 0;
+                
+                let row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>₹${item.price.toFixed(2)}</td>
+                    <td>${gstType === 'with' ? '₹' + gstAmount.toFixed(2) : '-'}</td>
+                    <td>₹${(item.cashReceived || 0).toFixed(2)}</td>
+                    <td>₹${((item.cashReceived || 0) - (item.price + gstAmount)).toFixed(2)}</td>
+                    <td><button class="remove-btn" onclick="removeItem(this, ${item.price}, ${item.cashReceived || 0})">❌ Remove</button></td>
+                `;
+                table.appendChild(row);
+            });
+            updateTotals();
+        }
+
+        function showItemSuggestions(searchTerm) {
+            const suggestions = document.getElementById('itemSuggestions');
+            suggestions.innerHTML = '';
+            
+            if(!searchTerm) {
+                suggestions.style.display = 'none';
+                return;
+            }
+            
+            const filteredItems = predefinedItems.filter(item => 
+                item.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if(filteredItems.length === 0) {
+                suggestions.style.display = 'none';
+                return;
+            }
+            
+            filteredItems.forEach(item => {
+                const div = document.createElement('div');
+                div.textContent = `${item.name} (₹${item.price})`;
+                div.onclick = () => {
+                    document.getElementById('itemName').value = item.name;
+                    document.getElementById('itemPrice').value = item.price;
+                    document.getElementById('cashReceivedItem').focus();
+                    suggestions.style.display = 'none';
+                };
+                suggestions.appendChild(div);
+            });
+            suggestions.style.display = 'block';
+        }
+
+        function addItem() {
+            let item = document.getElementById('itemName').value;
+            let price = parseFloat(document.getElementById('itemPrice').value);
+            let cashReceived = parseFloat(document.getElementById('cashReceivedItem').value) || 0;
+            let gstType = document.getElementById('gstType').value;
+            let gstAmount = gstType === 'with' ? (price * gstPercentage / 100) : 0;
+
+            if (item && !isNaN(price) && price > 0) {
+                total += price;
+                totalCashReceived += cashReceived;
+                
+                billItems.push({
+                    name: item, 
+                    price: price, 
+                    cashReceived: cashReceived,
+                    gstType: gstType,
+                    gstPercentage: gstPercentage
+                });
+                sessionStorage.setItem('billItems', JSON.stringify(billItems));
+                
+                let table = document.getElementById('billTable');
+                let row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${item}</td>
+                    <td>₹${price.toFixed(2)}</td>
+                    <td>${gstType === 'with' ? '₹' + gstAmount.toFixed(2) : '-'}</td>
+                    <td>₹${cashReceived.toFixed(2)}</td>
+                    <td>₹${(cashReceived - (price + gstAmount)).toFixed(2)}</td>
+                    <td><button class="remove-btn" onclick="removeItem(this, ${price}, ${cashReceived})">❌ Remove</button></td>
+                `;
+                table.appendChild(row);
+                updateTotals();
+
+                document.getElementById('itemName').value = "";
+                document.getElementById('itemPrice').value = "";
+                document.getElementById('cashReceivedItem').value = "";
+                document.getElementById('itemName').focus();
+                document.getElementById('itemSuggestions').style.display = 'none';
+            } else {
+                alert("❌ Please enter a valid item and price.");
+            }
+        }
+
+        function updateTotals() {
+            const gstType = document.getElementById('gstType').value;
+            const gstDetails = document.getElementById('gstDetails');
+            const grandTotal = document.getElementById('grandTotal');
+            
+            document.getElementById('totalAmount').textContent = total.toFixed(2);
+            document.getElementById('cashReceivedDisplay').textContent = totalCashReceived.toFixed(2);
+            
+            if (gstType === 'with') {
+                const gstAmount = total * (gstPercentage / 100);
+                const grandTotalAmount = total + gstAmount;
+                
+                document.getElementById('gstAmount').textContent = gstAmount.toFixed(2);
+                document.getElementById('grandTotalAmount').textContent = grandTotalAmount.toFixed(2);
+                
+                gstDetails.style.display = 'block';
+                grandTotal.style.display = 'block';
+                
+                document.getElementById('balanceAmount').textContent = (totalCashReceived - grandTotalAmount).toFixed(2);
+            } else {
+                gstDetails.style.display = 'none';
+                grandTotal.style.display = 'none';
+                document.getElementById('balanceAmount').textContent = (totalCashReceived - total).toFixed(2);
+            }
+        }
+
+        function removeItem(element, price, cashReceived) {
+            const itemName = element.parentElement.parentElement.cells[0].innerText;
+            element.parentElement.parentElement.remove();
+            total -= price;
+            totalCashReceived -= cashReceived;
+            
+            billItems = billItems.filter(item => !(item.name === itemName && item.price === price && item.cashReceived === cashReceived));
+            sessionStorage.setItem('billItems', JSON.stringify(billItems));
+            updateTotals();
+        }
+
+        function clearBill() {
+            if(confirm("Are you sure you want to clear the entire bill?")) {
+                document.getElementById('billTable').innerHTML = "";
+                total = 0;
+                totalCashReceived = 0;
+                billItems = [];
+                sessionStorage.removeItem('billItems');
+                updateTotals();
+                document.getElementById('customerName').focus();
+            }
+        }
+
+        function generateBarcode(billNo) {
+            return `*${billNo}*${Math.floor(Math.random()*1000)}*`;
+        }
+
+        function printBill() {
+            let billNo = customBillNo || document.getElementById('billNoDisplay').textContent;
+            let date = customDate || document.getElementById('currentDate').textContent;
+            let customerName = document.getElementById('customerName').value || "N/A";
+            let mobileNo = document.getElementById('mobileNo').value || "";
+            let totalAmount = document.getElementById('totalAmount').textContent;
+            let cashReceived = document.getElementById('cashReceivedDisplay').textContent;
+            let balance = document.getElementById('balanceAmount').textContent;
+            let copies = parseInt(document.getElementById('printCopies').value);
+            let barcode = generateBarcode(billNo);
+            let gstType = document.getElementById('gstType').value;
+            let gstAmount = document.getElementById('gstAmount').textContent;
+            let grandTotal = document.getElementById('grandTotalAmount').textContent;
+            let gstRate = document.getElementById('gstRateDisplay').textContent;
+            let paymentMethod = document.getElementById('paymentType').value;
+            
+            let customerDisplay = `👤 Customer: ${customerName}`;
+            if(mobileNo) {
+                customerDisplay += ` (${mobileNo})`;
+            }
+
+            let billContent = `
+                <div style="text-align: center; border: 2px solid #333; padding: 20px; border-radius: 15px; margin-bottom: 20px; position: relative;">
+                    <div class="print-header">
+                        <div class="copy-label">Applicant Copy</div>
+                        E SERVICES & CO.<br>
+                        <span class="print-subheader">CREATING SATISFIED RELATIONS...Since 2007</span><br>
+                        <span class="billing-time-hide">
+                            <span style="font-size: 14px;">Shop No.65, GOLANI MARKET BASEMENT, JALGAON MAHARASHTRA INDIA 425001</span>
+                            <span class="print-contact">☎︎ 08055527004 / 03 https://eservicesonline.co.in</span>
+                        </span>
+                    </div>
+                    <hr>
+                    <div style="display: flex; justify-content: space-between;">
+                        <p style="margin: 0; padding: 0;">📝 Bill No: ${billNo}</p>
+                        <p style="margin: 0; padding: 0;">📅 Date: ${date}</p>
+                    </div>
+                    <div style="text-align: left;">
+                        <p style="margin: 0; padding: 0;">${customerDisplay}</p>
+                    </div>
+                    <hr>
+                    <table border="1" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <th style="padding: 6px;">Item</th>
+                            <th style="padding: 6px;">Price (₹)</th>
+                            <th style="padding: 6px;">GST (₹)</th>
+                            <th style="padding: 6px;">${paymentMethod === 'online' ? 'Online' : 'Cash'} Received (₹)</th>
+                            <th style="padding: 6px;">Balance (₹)</th>
+                        </tr>
+            `;
+
+            let rows = document.querySelectorAll("#billTable tr");
+            if (rows.length === 0) {
+                alert("❌ No items added to the bill.");
+                return;
+            }
+
+            rows.forEach(row => {
+                billContent += `
+                    <tr>
+                        <td style="padding: 6px;">${row.cells[0].innerText}</td>
+                        <td style="padding: 6px;">${row.cells[1].innerText}</td>
+                        <td style="padding: 6px;">${row.cells[2].innerText}</td>
+                        <td style="padding: 6px;">${row.cells[3].innerText}</td>
+                        <td style="padding: 6px;">${row.cells[4].innerText}</td>
+                    </tr>
+                `;
+            });
+
+            billContent += `
+                    </table>
+                    <hr>
+                    <div style="text-align: left;">
+                        <p style="margin: 0; padding: 0;"><b>💰 Total: ₹${totalAmount}</b></p>
+            `;
+
+            if (gstType === 'with') {
+                billContent += `
+                        <p style="margin: 0; padding: 0;"><b>GST (${gstRate}%): ₹${gstAmount}</b></p>
+                        <p style="margin: 0; padding: 0;"><b>Grand Total: ₹${grandTotal}</b></p>
+                `;
+            }
+
+            billContent += `
+                        <p style="margin: 0; padding: 0;"><b>💵 ${paymentMethod === 'online' ? 'Online' : 'Cash'} Received: ₹${cashReceived}</b></p>
+                        <p style="margin: 0; padding: 0;"><b>🔻 Balance: ₹${balance}</b></p>
+                    </div>
+                    <hr>
+                    <div class="print-footer">
+                        <p>This payment receipt has been electronically generated and is legally valid without the need for a physical signature or company stamp</p>
+                        <p><strong>Subject to Jalgaon Jurisdiction Only</strong></p>
+                        <p>THANK 😊 YOU</p>
+                        <div class="barcode-container"><span class="barcode">${barcode}</span></div>
+                    </div>
+                </div>
+            `;
+
+            let printWindow = window.open("", "", "width=600,height=800");
+            printWindow.document.write("<html><head><title>Bill Receipt</title>");
+            printWindow.document.write('<link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap" rel="stylesheet">');
+            printWindow.document.write("<style>");
+            printWindow.document.write(".print-header { text-align: center; font-size: 21.252px !important; color: #00008B; }");
+            printWindow.document.write(".print-subheader { font-size: 12.16px !important; }");
+            printWindow.document.write(".print-contact { font-size: 13.44px !important; }");
+            printWindow.document.write(".copy-label { font-weight: bold; font-size: 18px; position: absolute; left: 0; top: 0; }");
+            printWindow.document.write(".barcode { font-family: 'Libre Barcode 39', cursive; font-size: 18px; width: 1.1in; height: 1.1in; line-height: 1.1in; display: inline-block; }");
+            printWindow.document.write(".barcode-container { position: absolute; right: 0; bottom: -20px; }");
+            printWindow.document.write(".print-footer { position: relative; height: 60px; text-align: center; font-size: 12.6px !important; }");
+            printWindow.document.write("@media print { .copy-label, .barcode-container { display: block !important; } }");
+            printWindow.document.write("</style></head><body>");
+            
+            if (copies === 1) {
+                printWindow.document.write(billContent.replace('Applicant Copy', ''));
+            } else {
+                let duplicateBill = billContent
+                    .replace('Applicant Copy', 'Copy To Be Kept With Application')
+                    .replace(barcode, generateBarcode(billNo));
+                printWindow.document.write(billContent + duplicateBill);
+            }
+            
+            printWindow.document.write("</body></html>");
+            printWindow.document.close();
+
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // Additional functions from script.js
+        function updateTotal() {
+            const tableBody = document.getElementById('productTableBody');
+            const rows = tableBody.getElementsByTagName('tr');
+            let total = 0;
+            
+            for (let i = 0; i < rows.length; i++) {
+                const priceCell = rows[i].getElementsByTagName('td')[1];
+                if (priceCell) {
+                    const priceValue = parseFloat(priceCell.textContent);
+                    if (!isNaN(priceValue)) {
+                        total += priceValue;
+                    }
+                }
+            }
+
+            document.getElementById('totalAmount').textContent = total.toFixed(2);
+        }
+
+        function addProductToTable() {
+            const productName = document.getElementById('productName').value;
+            const productPrice = document.getElementById('productPrice').value;
+
+            if (productName && productPrice) {
+                const tableBody = document.getElementById('productTableBody');
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <th scope="row">${tableBody.children.length + 1}</th>
+                    <td>${productName}</td>
+                    <td>${productPrice}</td>
+                    <td>
+                        <button type="button" class="btn btn-danger delete-btn"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(newRow);
+
+                document.getElementById('productName').value = '';
+                document.getElementById('productPrice').value = '';
+
+                const deleteButton = newRow.querySelector('.delete-btn');
+                deleteButton.addEventListener('click', function () {
+                    tableBody.removeChild(newRow);
+                    updateTotal();
+                });
+
+                updateTotal();
+            }
+        }
+
+        document.getElementById('productForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            addProductToTable();
+        });
+
+        document.getElementById('generateInvoice').addEventListener('click', function () {
+            const totalAmount = document.getElementById('totalAmount').textContent;
+            const tableBody = document.getElementById('productTableBody');
+            const invoiceTableBody = document.getElementById('invoiceTableBody');
+            invoiceTableBody.innerHTML = '';
+
+            for (const row of tableBody.children) {
+                const productName = row.getElementsByTagName('td')[0].textContent;
+                const productPrice = row.getElementsByTagName('td')[1].textContent;
+
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${productName}</td>
+                    <td>${productPrice}</td>
+                `;
+                invoiceTableBody.appendChild(newRow);
+            }
+
+            document.getElementById('invoiceTotal').textContent = totalAmount;
+
+            $('#invoiceModal').modal('show');
+        });
+
+        function printInvoice() {
+            const invoiceContent = document.querySelector('.invoice').innerHTML;
+
+            const printWindow = window.open('', '', 'width=600,height=600');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Invoice</title></head><body>');
+            printWindow.document.write(invoiceContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            printWindow.print();
+
+            printWindow.close();
+        }
+
+        document.getElementById('printButton').addEventListener('click', function () {
+            printInvoice();
+        });
+    </script>
+</body>
+</html>
